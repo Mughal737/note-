@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mahnoor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Playfair+Display:ital,wght@0,400;1,500&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #fce4ec;
+            --lavender: #f3e5f5;
+            --deep-pink: #f06292;
+            --soft-glow: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e1bee7);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+            color: #4a4a4a;
+            text-align: center;
+        }
+
+        /* Gradient Sky & Zoom Animation */
+        #main-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: backgroundZoom 20s infinite alternate ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes backgroundZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* Floating Particles & Hearts */
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.6;
+            filter: blur(1px);
+            animation: float Up 10s infinite linear;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--deep-pink);
+            opacity: 0.4;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 12s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Typography Styles */
+        .content-box {
+            max-width: 800px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .text-line {
+            display: block;
+            margin-bottom: 15px;
+            min-height: 1.5em;
+            line-height: 1.6;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #ad1457;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 10px rgba(240, 98, 146, 0.3);
+        }
+
+        /* Start Button */
+        #start-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1.5s ease;
+        }
+
+        button {
+            padding: 15px 40px;
+            border: 1px solid var(--deep-pink);
+            background: transparent;
+            color: var(--deep-pink);
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        button:hover {
+            background: var(--deep-pink);
+            color: white;
+        }
+
+        /* Smooth Transitions */
+        .fade-out { opacity: 0; transition: opacity 1.5s ease; }
+        .fade-in { opacity: 1; transition: opacity 1.5s ease; }
+
+        .final-heart {
+            font-size: 5rem;
+            color: #ec407a;
+            filter: drop-shadow(0 0 20px #f48fb1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay">
+        <button onclick="startExperience()">Begin Journey</button>
+    </div>
+
+    <div id="main-container">
+        <div id="particles-container"></div>
+        <div class="content-box" id="content-box">
+            <div id="text-display" class="serif"></div>
+        </div>
+    </div>
+
+    <!-- Hidden Piano Background Music (Optional Source) -->
+    <!-- Note: You can replace this URL with any soft piano mp3 -->
+    <audio id="bg-music" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/04/And-So-It-Begins-Inspired-By-Departure.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const textDisplay = document.getElementById('text-display');
+        const container = document.getElementById('particles-container');
+
+        const scenes = [
+            {
+                lines: ["Kabhi kabhi sochta hoon…", "kaise itni si muskurahat", "itni bari himmat ban jaati hai meri."],
+                pause: 2000,
+                isCursive: false
+            },
+            {
+                lines: ["Mahnoor,", "tum sirf ek naam nahi ho…", "tum wo roshni ho", "jo andheron ko samajh bhi leti hai", "aur unhe khatam bhi kar deti hai."],
+                pause: 3000,
+                isCursive: true
+            },
+            {
+                lines: ["Jab tum thak jaati ho na…", "to yaad rakhna,", "tum wo kahani ho", "jo haar ke liye likhi hi nahi gayi."],
+                pause: 2500,
+                isCursive: false
+            },
+            {
+                lines: ["Main yahan hoon…", "har khwab ke kone par,", "har darr ke peechay khara,", "sirf itna kehne ke liye—", "", "tum kar sakti ho.", "tum hamesha kar sakti ho."],
+                pause: 3000,
+                isCursive: false,
+                glow: true
+            },
+            {
+                lines: ["Aur haan…", "agar kabhi duniya zyada heavy lage,", "to bas meri taraf dekh lena—", "yahan sirf mohabbat hai,", "aur tumhari jeet ka yaqeen 💖"],
+                pause: 4000,
+                isCursive: true
+            }
+        ];
+
+        function createParticles() {
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const p = document.createElement('div');
+                    p.className = Math.random() > 0.5 ? 'particle' : 'heart';
+                    if(p.className === 'heart') p.innerHTML = '❤';
+                    
+                    p.style.left = Math.random() * 100 + 'vw';
+                    const size = Math.random() * 15 + 5 + 'px';
+                    p.style.width = size;
+                    p.style.height = size;
+                    p.style.animationDuration = (Math.random() * 5 + 7) + 's';
+                    container.appendChild(p);
+                    
+                    setTimeout(() => p.remove(), 12000);
+                }, i * 300);
+            }
+        }
+
+        async function typeWriter(text, element) {
+            for (let i = 0; i < text.length; i++) {
+                element.innerHTML += text.charAt(i);
+                await new Promise(r => setTimeout(r, 60));
+            }
+        }
+
+        async function runExperience() {
+            for (let i = 0; i < scenes.length; i++) {
+                const scene = scenes[i];
+                textDisplay.innerHTML = '';
+                textDisplay.className = scene.isCursive ? 'cursive' : 'serif';
+                if(scene.glow) textDisplay.classList.add('glow-text');
+
+                for (const line of scene.lines) {
+                    const lineDiv = document.createElement('div');
+                    lineDiv.className = 'text-line';
+                    textDisplay.appendChild(lineDiv);
+                    if(line === "") {
+                        await new Promise(r => setTimeout(r, 500));
+                    } else {
+                        await typeWriter(line, lineDiv);
+                        await new Promise(r => setTimeout(r, 800));
+                    }
+                }
+
+                await new Promise(r => setTimeout(r, scene.pause));
+                
+                if (i < scenes.length - 1) {
+                    textDisplay.style.opacity = '0';
+                    await new Promise(r => setTimeout(r, 1500));
+                    textDisplay.style.opacity = '1';
+                }
+            }
+
+            // Final Heart Transition
+            textDisplay.innerHTML = '<div class="final-heart">💖</div>';
+            await new Promise(r => setTimeout(r, 3000));
+            document.body.style.transition = '2s';
+            document.body.style.backgroundColor = 'black';
+            document.getElementById('main-container').style.opacity = '0';
+        }
+
+        function startExperience() {
+            document.getElementById('start-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-overlay').style.display = 'none';
+                document.getElementById('bg-music').play();
+                createParticles();
+                setInterval(createParticles, 10000);
+                runExperience();
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
